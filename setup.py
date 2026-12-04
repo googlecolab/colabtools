@@ -19,15 +19,15 @@ from setuptools import setup
 DEPENDENCIES = (
     # Note: these dependency versions should be kept in-sync with the versions
     # specified in the docker container requirements files.
-    'google-auth==2.49.0',
+    'google-auth==2.63.1',
     'ipykernel==6.17.1',
     'ipyparallel==8.8.0',
     'ipython==7.34.0',
     'pandas==2.2.3',
-    'jupyter-server==2.20.0',
+    'jupyter-server==2.21.1',
     'portpicker==1.6.0',
-    'requests==2.32.4',
-    'tornado==6.6',
+    'requests==2.34.2',
+    'tornado==6.6.1',
 )
 
 setup(
