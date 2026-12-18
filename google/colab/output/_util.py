@@ -42,6 +42,16 @@ def get_locally_unique_id(prefix='id'):
   return prefix + str(_id_counter)
 
 
+def to_script_safe_json(value):
+  """Serializes a value to JSON safe to embed inside an HTML <script> tag."""
+  return (
+      json.dumps(value)
+      .replace('&', '\\u0026')
+      .replace('<', '\\u003c')
+      .replace('>', '\\u003e')
+  )
+
+
 def serve_kernel_port_as_iframe(
     port, path='/', width='100%', height='400', cache_in_notebook=False
 ):

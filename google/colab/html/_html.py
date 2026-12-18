@@ -24,6 +24,7 @@ import uuid
 from google.colab import output
 from google.colab.html import _provide
 from google.colab.html import _resources
+from google.colab.output import _util as _output_util
 import IPython
 
 _MSG_CHUNK_SIZE = 1 * 1024 * 1024
@@ -335,7 +336,7 @@ class Element:
         # Wrap the newline in a comment so that it does not turn into a text
         # node in the HTML.
         'children': '<!--\n-->'.join([_to_html_str(c) for c in self._children]),
-        'config': json.dumps({
+        'config': _output_util.to_script_safe_json({
             'tag': self._tag,
             'guid': self._guid,
             'attributes': self._attributes,
